@@ -1,0 +1,15 @@
+# Python environment and caches
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Generated results and local notes
+outputs/
+notes/
+
+# Datasets (kept in ~/datasets, never in the repo)
+data/*
+!data/samples/
