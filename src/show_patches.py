@@ -22,12 +22,12 @@ def label_colour(occupied):
 
 
 def make_grid(patches, cols=10):
-    patches = list(patches)                  # copy, so we don't change the caller's list
-    blank = np.zeros_like(patches[0])        # a black image of the same size
-    while len(patches) % cols != 0:          # fill the last row with black images
+    patches = list(patches)  # copy, so we don't change the caller's list
+    blank = np.zeros_like(patches[0])  # a black image of the same size
+    while len(patches) % cols != 0:  # fill the last row with black images
         patches.append(blank)
-    rows = [np.hstack(patches[i:i + cols]) for i in range(0, len(patches), cols)]
-    return np.vstack(rows)                   # hstack = side by side, vstack = on top of each other
+    rows = [np.hstack(patches[i : i + cols]) for i in range(0, len(patches), cols)]
+    return np.vstack(rows)  # hstack = side by side, vstack = on top of each other
 
 
 if __name__ == "__main__":
@@ -39,11 +39,8 @@ if __name__ == "__main__":
     for space in spaces:
         patch = extract_patch(image, space["contour"])
         framed_patch = cv.copyMakeBorder(
-            patch,
-            3, 3, 3, 3,
-            cv.BORDER_CONSTANT,
-            value=label_colour(space["occupied"])
-            )
+            patch, 3, 3, 3, 3, cv.BORDER_CONSTANT, value=label_colour(space["occupied"])
+        )
         framed.append(framed_patch)
 
     grid = make_grid(framed)
