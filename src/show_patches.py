@@ -22,12 +22,12 @@ def label_colour(occupied):
 
 
 def make_grid(patches, cols=10):
-    patches = list(patches)  # copy, so we don't change the caller's list
-    blank = np.zeros_like(patches[0])  # a black image of the same size
-    while len(patches) % cols != 0:  # fill the last row with black images
+    patches = list(patches)
+    blank = np.zeros_like(patches[0])
+    while len(patches) % cols != 0:
         patches.append(blank)
     rows = [np.hstack(patches[i : i + cols]) for i in range(0, len(patches), cols)]
-    return np.vstack(rows)  # hstack = side by side, vstack = on top of each other
+    return np.vstack(rows)
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ def draw_spaces(image, spaces):
 
 if __name__ == "__main__":
     image_path = Path(sys.argv[1])
-    xml_path = image_path.with_suffix(".xml")  # same name, .xml instead of .jpg
+    xml_path = image_path.with_suffix(".xml")
 
     image = cv.imread(str(image_path))
     spaces = load_spaces(xml_path)
