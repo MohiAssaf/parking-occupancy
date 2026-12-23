@@ -13,3 +13,5 @@ notes/
 # Datasets (kept in ~/datasets, never in the repo)
 data/*
 !data/samples/
+
+.vscode
