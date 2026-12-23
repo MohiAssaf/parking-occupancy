@@ -36,6 +36,12 @@ def main():
         group = weather == w
         print_scores(w, y[group], predictions[group])
 
+    print()
+    for place in ["PUCPR", "UFPR04", "UFPR05"]:
+        for w in ["Sunny", "Cloudy", "Rainy"]:
+            group = (weather == w) & (lot == place)
+            print_scores(f"{place} {w}", y[group], predictions[group])
+
     print("\nPUCPR, cloudy only")
     group = (weather == "Cloudy") & (lot == "PUCPR")
     print_scores("Our SVM", y[group], predictions[group])
