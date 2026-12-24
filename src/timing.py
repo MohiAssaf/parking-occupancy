@@ -12,7 +12,7 @@ from pklot import load_spaces
 from train_svm import MODEL_PATH
 
 N_RUNS = 20
-JOBS = ["1 load", "2 cut out", "3 two numbers", "4 SVM", "SVM all at once"]
+JOBS = ["1 load", "2 cut out", "3 three numbers", "4 SVM", "SVM all at once"]
 
 
 def main():

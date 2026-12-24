@@ -33,4 +33,4 @@ def colour_strength(patch):
 
 def extract_features(patch):
     gray = to_gray_blurred(patch)
-    return [edge_density(gray), brightness_std(gray)]
+    return [edge_density(gray), brightness_std(gray), colour_strength(patch)]

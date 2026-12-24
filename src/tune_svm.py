@@ -6,7 +6,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from baseline import CSV_PATH, load_table
+from baseline import CSV_PATH, feature_matrix, load_table
 
 N_TRAIN = 10_000
 
@@ -18,7 +18,7 @@ def load_column(name):
 
 def main():
     table = load_table(CSV_PATH)
-    X = np.column_stack([table["edge_density"], table["brightness_std"]])
+    X = feature_matrix(table)
     y = table["occupied"]
     is_train = table["split"] == "train"
 

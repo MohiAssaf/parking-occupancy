@@ -2,7 +2,7 @@ import joblib
 import numpy as np
 from sklearn.metrics import confusion_matrix
 
-from baseline import CSV_PATH, load_table
+from baseline import CSV_PATH, feature_matrix, load_table
 from train_svm import MODEL_PATH
 from tune_svm import load_column
 
@@ -23,7 +23,7 @@ def print_scores(name, labels, predictions):
 def main():
     table = load_table(CSV_PATH)
     is_test = table["split"] == "test"
-    X = np.column_stack([table["edge_density"], table["brightness_std"]])[is_test]
+    X = feature_matrix(table)[is_test]
     y = table["occupied"][is_test]
     weather = load_column("weather")[is_test]
     lot = load_column("lot")[is_test]

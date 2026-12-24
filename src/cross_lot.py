@@ -4,7 +4,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
-from baseline import CSV_PATH, load_table
+from baseline import CSV_PATH, feature_matrix, load_table
 from evaluate import print_scores
 from train_svm import MODEL_PATH, N_TRAIN
 from tune_svm import load_column
@@ -14,7 +14,7 @@ HIDDEN = "PUCPR"
 
 def main():
     table = load_table(CSV_PATH)
-    X = np.column_stack([table["edge_density"], table["brightness_std"]])
+    X = feature_matrix(table)
     y = table["occupied"]
     is_train = table["split"] == "train"
     lot = load_column("lot")

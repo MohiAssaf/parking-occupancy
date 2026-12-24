@@ -56,7 +56,7 @@ def main():
     ]
     n_correct = sum(1 for truth, pred in pairs if truth == pred)
 
-    print("Model: SVM (rbf) on edge density + brightness spread")
+    print("Model: SVM (rbf) on edges + brightness spread + colour")
     print(f"Predicted: {predictions.count(1)} occupied, {predictions.count(0)} free")
     if pairs:
         print(
@@ -64,7 +64,7 @@ def main():
         )
 
     result = draw_result(image.copy(), spaces, predictions)
-    out_path = Path("outputs") / f"svm_{image_path.stem}.jpg"
+    out_path = Path("outputs") / f"colour_{image_path.stem}.jpg"
     cv.imwrite(str(out_path), result)
     print("Saved", out_path)
 

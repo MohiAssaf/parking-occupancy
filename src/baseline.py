@@ -13,7 +13,7 @@ from sklearn.metrics import (
 
 CSV_PATH = Path("data") / "features.csv"
 OUT_JSON = Path("models") / "thresholds.json"
-FEATURES = ["edge_density", "brightness_std"]
+FEATURES = ["edge_density", "brightness_std", "colour"]
 N_CANDIDATES = 200
 
 
@@ -27,6 +27,10 @@ def load_table(path):
     table["occupied"] = np.array(columns["occupied"], dtype=int)
     table["split"] = np.array(columns["split"])
     return table
+
+
+def feature_matrix(table):
+    return np.column_stack([table[name] for name in FEATURES])
 
 
 def predict(values, threshold):
