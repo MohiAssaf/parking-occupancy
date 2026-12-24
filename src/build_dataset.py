@@ -4,7 +4,7 @@ from pathlib import Path
 
 import cv2 as cv
 
-from features import extract_features
+from features import colour_strength, extract_features
 from patches import extract_patch
 from pklot import load_spaces
 
@@ -24,6 +24,7 @@ COLUMNS = [
     "split",
     "edge_density",
     "brightness_std",
+    "colour",
 ]
 
 
@@ -69,6 +70,7 @@ def rows_for_image(image_path, lot, split):
                 "split": split,
                 "edge_density": round(edge, 4),
                 "brightness_std": round(spread, 2),
+                "colour": round(colour_strength(patch), 4),
             }
         )
 

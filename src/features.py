@@ -21,6 +21,16 @@ def brightness_std(gray):
     return float(np.std(gray))
 
 
+def colour_strength(patch):
+    blurred = cv.GaussianBlur(patch, (BLUR_KSIZE, BLUR_KSIZE), 0)
+    highest = blurred.max(axis=2).astype(float)
+    lowest = blurred.min(axis=2).astype(float)
+
+    colour = highest - lowest
+
+    return float(np.mean(colour))
+
+
 def extract_features(patch):
     gray = to_gray_blurred(patch)
     return [edge_density(gray), brightness_std(gray)]
